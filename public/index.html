@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Upload Demo - Home</title>
+    <title>CloudSync Studio - Quản lý File Thông minh</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
       * {
         margin: 0;
@@ -11,156 +12,501 @@
         box-sizing: border-box;
       }
 
+      :root {
+        --primary-color: #6366f1;
+        --secondary-color: #8b5cf6;
+        --accent-color: #06b6d4;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --error-color: #ef4444;
+        --dark-color: #1f2937;
+        --light-color: #f8fafc;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --glass-bg: rgba(255, 255, 255, 0.25);
+        --glass-border: rgba(255, 255, 255, 0.18);
+      }
+
       body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6b73ff 100%);
+        background-attachment: fixed;
         min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Animated background */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+          radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+        animation: gradient 15s ease infinite;
+        z-index: -1;
+      }
+
+      @keyframes gradient {
+        0%, 100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.1) rotate(5deg);
+        }
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        padding: 1rem 0;
+        z-index: 1000;
+      }
+
+      .nav-content {
+        max-width: 1200px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
-        justify-content: center;
-        padding: 20px;
+        justify-content: space-between;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+      }
+
+      .logo i {
+        font-size: 2rem;
+        background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+      }
+
+      .nav-links a:hover {
+        background: var(--glass-bg);
+        transform: translateY(-2px);
       }
 
       .container {
-        background: white;
-        border-radius: 20px;
-        padding: 50px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 8rem 2rem 4rem;
+      }
+
+      .hero-section {
         text-align: center;
+        margin-bottom: 6rem;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        line-height: 1.1;
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
         max-width: 600px;
-      }
-
-      h1 {
-        color: #667eea;
-        margin-bottom: 20px;
-        font-size: 2.5em;
-      }
-
-      p {
-        color: #666;
-        font-size: 1.2em;
-        margin-bottom: 30px;
+        margin-left: auto;
+        margin-right: auto;
         line-height: 1.6;
       }
 
-      .features {
-        text-align: left;
-        margin: 30px 0;
-        padding: 20px;
-        background: #f8f9fa;
-        border-radius: 10px;
+      .hero-animation {
+        font-size: 6rem;
+        margin-bottom: 2rem;
+        animation: float 3s ease-in-out infinite;
       }
 
-      .features h3 {
-        color: #667eea;
-        margin-bottom: 15px;
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
       }
 
-      .features ul {
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .feature-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .feature-icon {
+        font-size: 3rem;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 1rem;
+      }
+
+      .feature-description {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-list {
         list-style: none;
         padding: 0;
       }
 
-      .features li {
-        padding: 10px 0;
-        border-bottom: 1px solid #e0e0e0;
-        color: #333;
+      .feature-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
       }
 
-      .features li:last-child {
-        border-bottom: none;
+      .feature-list li i {
+        color: var(--success-color);
+        font-size: 1.1rem;
       }
 
-      .features li::before {
-        content: "✓ ";
-        color: #38ef7d;
-        font-weight: bold;
-        margin-right: 10px;
+      .action-section {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 2rem;
+        padding: 3rem;
+        text-align: center;
+        margin: 4rem 0;
+      }
+
+      .action-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 1rem;
+      }
+
+      .action-description {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2.5rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
       }
 
       .btn {
-        display: inline-block;
-        padding: 15px 40px;
-        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-        color: white;
-        text-decoration: none;
-        border-radius: 50px;
-        font-size: 1.2em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
         font-weight: 600;
+        text-decoration: none;
+        border-radius: 1rem;
         transition: all 0.3s ease;
-        margin: 10px;
+        border: none;
+        cursor: pointer;
+        text-align: center;
       }
 
-      .btn:hover {
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+      }
+
+      .btn-primary:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(17, 153, 142, 0.4);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
       }
 
-      .btn.secondary {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
       }
 
-      .btn.secondary:hover {
-        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-3px);
       }
 
-      .emoji {
-        font-size: 3em;
-        margin-bottom: 20px;
+      .warning-box {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 146, 60, 0.2));
+        border: 2px solid rgba(245, 158, 11, 0.5);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        backdrop-filter: blur(10px);
       }
 
-      .info-box {
-        background: #fff3cd;
-        border: 2px solid #ffc107;
-        border-radius: 10px;
-        padding: 15px;
-        margin: 20px 0;
+      .warning-box .warning-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
       }
 
-      .info-box p {
+      .warning-box i {
+        font-size: 1.5rem;
+        color: var(--warning-color);
+      }
+
+      .warning-box p {
         margin: 0;
-        color: #856404;
-        font-size: 1em;
+        color: white;
+        font-weight: 500;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 3rem 0;
+        margin-top: 4rem;
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .footer-content {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+      }
+
+      .footer-content .highlight {
+        color: white;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .btn-group {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .nav-links {
+          display: none;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <div class="emoji">📸🎨</div>
-      <h1>Upload Image Demo</h1>
-      <p>
-        Chào mừng đến với hệ thống upload ảnh! Dự án này hỗ trợ upload avatar
-        cho user và upload nhiều ảnh cùng lúc.
-      </p>
-
-      <div class="features">
-        <h3>✨ Tính năng:</h3>
-        <ul>
-          <li>Upload avatar cho user (Yêu cầu đăng nhập)</li>
-          <li>Upload nhiều ảnh cùng lúc</li>
-          <li>Preview ảnh trước khi upload</li>
-          <li>Giao diện đẹp và responsive</li>
-          <li>Authentication với JWT Token</li>
-          <li>Xử lý file với Multer</li>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-content">
+        <div class="logo">
+          <i class="fas fa-cloud-upload-alt"></i>
+          CloudSync Studio
+        </div>
+        <ul class="nav-links">
+          <li><a href="#features">Tính năng</a></li>
+          <li><a href="#docs">Tài liệu</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
         </ul>
       </div>
+    </nav>
 
-      <div class="info-box">
-        <p>
-          <strong>⚠️ Lưu ý:</strong> Bạn cần JWT Token để sử dụng chức năng
-          upload. Hãy đăng nhập trước!
+    <div class="container">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-animation">☁️📸</div>
+        <h1 class="hero-title">CloudSync Studio</h1>
+        <p class="hero-subtitle">
+          Nền tảng quản lý file thông minh với công nghệ AI và cloud storage tiên tiến.
+          Upload, quản lý và chia sẻ file một cách dễ dàng và an toàn.
         </p>
       </div>
 
-      <a href="/upload.html" class="btn">🚀 Bắt đầu Upload</a>
-      <a href="https://github.com" class="btn secondary" target="_blank"
-        >📖 Xem Hướng dẫn</a
-      >
+      <!-- Features Grid -->
+      <div class="features-grid" id="features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <h3 class="feature-title">Avatar Management</h3>
+          <p class="feature-description">
+            Quản lý avatar cá nhân với hệ thống bảo mật JWT Token
+          </p>
+          <ul class="feature-list">
+            <li><i class="fas fa-check"></i> Upload avatar an toàn</li>
+            <li><i class="fas fa-check"></i> Xác thực JWT Token</li>
+            <li><i class="fas fa-check"></i> Preview real-time</li>
+            <li><i class="fas fa-check"></i> Tối ưu hình ảnh tự động</li>
+          </ul>
+        </div>
 
-      <div style="margin-top: 40px; color: #999; font-size: 0.9em">
-        <p>Developed by Phan Quoc Khanh - 2280601472</p>
-        <p>© 2025 - NNPTDM Project</p>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-images"></i>
+          </div>
+          <h3 class="feature-title">Multi-File Upload</h3>
+          <p class="feature-description">
+            Upload nhiều file cùng lúc với giao diện drag & drop hiện đại
+          </p>
+          <ul class="feature-list">
+            <li><i class="fas fa-check"></i> Upload batch files</li>
+            <li><i class="fas fa-check"></i> Progress tracking</li>
+            <li><i class="fas fa-check"></i> File validation</li>
+            <li><i class="fas fa-check"></i> Error handling</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="feature-title">Security & Performance</h3>
+          <p class="feature-description">
+            Bảo mật cao với hiệu suất tối ưu và công nghệ hiện đại
+          </p>
+          <ul class="feature-list">
+            <li><i class="fas fa-check"></i> JWT Authentication</li>
+            <li><i class="fas fa-check"></i> Multer Integration</li>
+            <li><i class="fas fa-check"></i> Express.js Backend</li>
+            <li><i class="fas fa-check"></i> MongoDB Storage</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Action Section -->
+      <div class="action-section">
+        <h2 class="action-title">Sẵn sàng bắt đầu?</h2>
+        <p class="action-description">
+          Trải nghiệm ngay hệ thống upload file thông minh và hiện đại nhất
+        </p>
+
+        <div class="warning-box">
+          <div class="warning-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>
+              <strong>Lưu ý quan trọng:</strong> Bạn cần có JWT Token hợp lệ để sử dụng các chức năng upload. 
+              Hãy đảm bảo đã đăng nhập và có token trước khi sử dụng!
+            </p>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <a href="/upload.html" class="btn btn-primary">
+            <i class="fas fa-rocket"></i>
+            Bắt đầu Upload
+          </a>
+          <a href="https://github.com" class="btn btn-secondary" target="_blank">
+            <i class="fab fa-github"></i>
+            Xem trên GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-content">
+          <p>Phát triển bởi <span class="highlight">Truong Minh Man - 2280601910</span></p>
+          <p>© 2025 CloudSync Studio - Powered by Node.js & MongoDB</p>
+        </div>
       </div>
     </div>
+
+    <!-- Add some JavaScript for smooth scrolling -->
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Add scroll effect to navbar
+      window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.style.background = 'rgba(255, 255, 255, 0.35)';
+        } else {
+          navbar.style.background = 'rgba(255, 255, 255, 0.25)';
+        }
+      });
+    </script>
   </body>
 </html>

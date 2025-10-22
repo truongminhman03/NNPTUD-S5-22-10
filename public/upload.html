@@ -3,551 +3,164 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Upload Ảnh - User Avatar & Multiple Images</title>
+    <title>Upload - Simple</title>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+      html,body{height:100%;}
+      body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6f8;
+        color:#111;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
       }
-
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        min-height: 100vh;
-        padding: 20px;
-      }
-
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      h1 {
-        text-align: center;
-        color: white;
-        margin-bottom: 30px;
-        font-size: 2.5em;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-      }
-
-      .cards-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-        gap: 30px;
-        margin-bottom: 30px;
-      }
-
-      .card {
-        background: white;
-        border-radius: 15px;
-        padding: 30px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        transition: transform 0.3s ease;
-      }
-
-      .card:hover {
-        transform: translateY(-5px);
-      }
-
-      .card h2 {
-        color: #667eea;
-        margin-bottom: 20px;
-        font-size: 1.8em;
-        border-bottom: 3px solid #667eea;
-        padding-bottom: 10px;
-      }
-
-      .form-group {
-        margin-bottom: 20px;
-      }
-
-      label {
-        display: block;
-        margin-bottom: 10px;
-        color: #333;
-        font-weight: 600;
-        font-size: 1.1em;
-      }
-
-      input[type="text"],
-      input[type="password"] {
-        width: 100%;
-        padding: 12px;
-        border: 2px solid #e0e0e0;
-        border-radius: 8px;
-        font-size: 1em;
-        transition: border-color 0.3s ease;
-      }
-
-      input[type="text"]:focus,
-      input[type="password"]:focus {
-        outline: none;
-        border-color: #667eea;
-      }
-
-      .file-input-wrapper {
-        position: relative;
-        overflow: hidden;
-        display: inline-block;
-        width: 100%;
-      }
-
-      .file-input-wrapper input[type="file"] {
-        position: absolute;
-        left: -9999px;
-      }
-
-      .file-input-label {
-        display: block;
-        padding: 15px 20px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        text-align: center;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 1.1em;
-        transition: all 0.3s ease;
-      }
-
-      .file-input-label:hover {
-        transform: scale(1.02);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-      }
-
-      .file-name {
-        margin-top: 10px;
-        color: #666;
-        font-size: 0.9em;
-        font-style: italic;
-      }
-
-      .btn {
-        width: 100%;
-        padding: 15px;
-        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-size: 1.2em;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        margin-top: 20px;
-      }
-
-      .btn:hover {
-        transform: scale(1.02);
-        box-shadow: 0 5px 15px rgba(17, 153, 142, 0.4);
-      }
-
-      .btn:disabled {
-        background: #ccc;
-        cursor: not-allowed;
-        transform: none;
-      }
-
-      .preview-container {
-        margin-top: 20px;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 15px;
-      }
-
-      .preview-item {
-        position: relative;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-      }
-
-      .preview-item img {
-        width: 100%;
-        height: 150px;
-        object-fit: cover;
-        display: block;
-      }
-
-      .preview-item .remove-btn {
-        position: absolute;
-        top: 5px;
-        right: 5px;
-        background: rgba(255, 0, 0, 0.8);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 25px;
-        height: 25px;
-        cursor: pointer;
-        font-weight: bold;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .message {
-        padding: 15px;
-        border-radius: 8px;
-        margin-top: 20px;
-        font-weight: 500;
-        display: none;
-      }
-
-      .message.success {
-        background: #d4edda;
-        color: #155724;
-        border: 1px solid #c3e6cb;
-        display: block;
-      }
-
-      .message.error {
-        background: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
-        display: block;
-      }
-
-      .avatar-preview {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        margin: 20px auto;
-        overflow: hidden;
-        border: 4px solid #667eea;
-        display: none;
-      }
-
-      .avatar-preview img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .loading {
-        display: none;
-        text-align: center;
-        margin-top: 20px;
-      }
-
-      .loading.active {
-        display: block;
-      }
-
-      .spinner {
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #667eea;
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        animation: spin 1s linear infinite;
-        margin: 0 auto;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-
-      @media (max-width: 768px) {
-        .cards-container {
-          grid-template-columns: 1fr;
-        }
-
-        h1 {
-          font-size: 1.8em;
-        }
-      }
+      .wrap{width:720px;max-width:100%;}
+      h1{font-size:20px;margin-bottom:12px;text-align:center}
+      .row{display:flex;gap:16px;flex-wrap:wrap}
+      .card{background:#fff;border:1px solid #e6e9ee;border-radius:8px;padding:16px;flex:1;min-width:260px}
+      label{display:block;margin-bottom:6px;font-weight:600;font-size:13px}
+      input[type=text]{width:100%;padding:8px;border:1px solid #d0d7e0;border-radius:6px}
+      .file-input{display:flex;gap:8px;align-items:center}
+      input[type=file]{flex:1}
+      .file-name{font-size:12px;color:#555;margin-top:8px}
+      .preview{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+      .preview img{width:100px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
+      .btn{display:inline-block;width:100%;padding:10px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-top:12px}
+      .btn:disabled{opacity:0.6;cursor:not-allowed}
+      .message{margin-top:10px;padding:8px;border-radius:6px;display:none;font-size:13px}
+      .message.success{background:#ecfdf5;color:#065f46;display:block}
+      .message.error{background:#fff1f2;color:#7f1d1d;display:block}
+      .avatar-preview{width:96px;height:96px;border-radius:50%;overflow:hidden;border:1px solid #ddd;margin-top:10px}
+      .avatar-preview img{width:100%;height:100%;object-fit:cover}
+      .small{font-size:12px;color:#666}
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>🎨 Upload Ảnh Avatar & Multiple Images</h1>
+    <div class="wrap">
+      <h1>Upload Ảnh - Giao diện đơn giản</h1>
 
-      <div class="cards-container">
-        <!-- Card 1: Upload Avatar -->
+      <div class="row">
         <div class="card">
-          <h2>📸 Upload Avatar (Đăng nhập required)</h2>
-
+          <h3>Upload Avatar</h3>
           <form id="avatarForm">
-            <div class="form-group">
-              <label for="token">JWT Token:</label>
-              <input
-                type="text"
-                id="token"
-                name="token"
-                placeholder="Nhập Bearer token..."
-                required
-              />
+            <label for="token">JWT Token</label>
+            <input type="text" id="token" placeholder="Nhập Bearer token..." />
+
+            <label for="avatarFile">Chọn ảnh</label>
+            <div class="file-input">
+              <input type="file" id="avatarFile" accept="image/*" />
+            </div>
+            <div id="avatarFileName" class="file-name small"></div>
+
+            <div class="avatar-preview" id="avatarPreview" style="display:none">
+              <img id="avatarPreviewImg" src="" alt="avatar" />
             </div>
 
-            <div class="form-group">
-              <label>Chọn ảnh avatar:</label>
-              <div class="file-input-wrapper">
-                <input type="file" id="avatarFile" accept="image/*" required />
-                <label for="avatarFile" class="file-input-label">
-                  📂 Chọn ảnh avatar
-                </label>
-              </div>
-              <div id="avatarFileName" class="file-name"></div>
-            </div>
-
-            <div class="avatar-preview" id="avatarPreview">
-              <img id="avatarPreviewImg" src="" alt="Avatar preview" />
-            </div>
-
-            <button type="submit" class="btn">⬆️ Upload Avatar</button>
+            <button class="btn" type="submit">Upload Avatar</button>
           </form>
 
-          <div class="loading" id="avatarLoading">
-            <div class="spinner"></div>
-            <p>Đang upload...</p>
-          </div>
-
+          <div id="avatarLoading" class="small" style="display:none">Đang upload...</div>
           <div id="avatarMessage" class="message"></div>
         </div>
 
-        <!-- Card 2: Upload Multiple Images -->
         <div class="card">
-          <h2>🖼️ Upload Nhiều Ảnh (Đăng nhập required)</h2>
-
+          <h3>Upload Nhiều Ảnh</h3>
           <form id="multipleForm">
-            <div class="form-group">
-              <label for="tokenMultiple">JWT Token:</label>
-              <input
-                type="text"
-                id="tokenMultiple"
-                name="token"
-                placeholder="Nhập Bearer token..."
-                required
-              />
+            <label for="tokenMultiple">JWT Token</label>
+            <input type="text" id="tokenMultiple" placeholder="Nhập Bearer token..." />
+
+            <label for="multipleFiles">Chọn nhiều ảnh</label>
+            <div class="file-input">
+              <input type="file" id="multipleFiles" accept="image/*" multiple />
             </div>
+            <div id="multipleFileNames" class="file-name small"></div>
 
-            <div class="form-group">
-              <label>Chọn nhiều ảnh:</label>
-              <div class="file-input-wrapper">
-                <input
-                  type="file"
-                  id="multipleFiles"
-                  accept="image/*"
-                  multiple
-                  required
-                />
-                <label for="multipleFiles" class="file-input-label">
-                  📂 Chọn nhiều ảnh
-                </label>
-              </div>
-              <div id="multipleFileNames" class="file-name"></div>
-            </div>
+            <div id="multiplePreview" class="preview"></div>
 
-            <div class="preview-container" id="multiplePreview"></div>
-
-            <button type="submit" class="btn">⬆️ Upload Tất Cả</button>
+            <button class="btn" type="submit">Upload Tất cả</button>
           </form>
 
-          <div class="loading" id="multipleLoading">
-            <div class="spinner"></div>
-            <p>Đang upload...</p>
-          </div>
-
+          <div id="multipleLoading" class="small" style="display:none">Đang upload...</div>
           <div id="multipleMessage" class="message"></div>
         </div>
       </div>
     </div>
 
     <script>
-      // Avatar Upload
-      const avatarForm = document.getElementById("avatarForm");
-      const avatarFile = document.getElementById("avatarFile");
-      const avatarFileName = document.getElementById("avatarFileName");
-      const avatarPreview = document.getElementById("avatarPreview");
-      const avatarPreviewImg = document.getElementById("avatarPreviewImg");
-      const avatarMessage = document.getElementById("avatarMessage");
-      const avatarLoading = document.getElementById("avatarLoading");
+      // Avatar
+      const avatarForm = document.getElementById('avatarForm');
+      const avatarFile = document.getElementById('avatarFile');
+      const avatarFileName = document.getElementById('avatarFileName');
+      const avatarPreview = document.getElementById('avatarPreview');
+      const avatarPreviewImg = document.getElementById('avatarPreviewImg');
+      const avatarMessage = document.getElementById('avatarMessage');
+      const avatarLoading = document.getElementById('avatarLoading');
 
-      // Preview avatar when selected
-      avatarFile.addEventListener("change", function (e) {
-        const file = e.target.files[0];
-        if (file) {
-          avatarFileName.textContent = `Đã chọn: ${file.name}`;
-
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            avatarPreviewImg.src = e.target.result;
-            avatarPreview.style.display = "block";
-          };
-          reader.readAsDataURL(file);
-        }
+      avatarFile.addEventListener('change', (e)=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        avatarFileName.textContent = f.name;
+        const r = new FileReader();
+        r.onload = (ev)=>{ avatarPreviewImg.src = ev.target.result; avatarPreview.style.display='block'; };
+        r.readAsDataURL(f);
       });
 
-      // Submit avatar
-      avatarForm.addEventListener("submit", async function (e) {
+      avatarForm.addEventListener('submit', async (e)=>{
         e.preventDefault();
-
-        const token = document.getElementById("token").value;
+        const token = document.getElementById('token').value.trim();
         const file = avatarFile.files[0];
-
-        if (!file) {
-          showMessage(avatarMessage, "Vui lòng chọn file!", "error");
-          return;
-        }
-
-        const formData = new FormData();
-        formData.append("avatar", file);
-
-        try {
-          avatarLoading.classList.add("active");
-          avatarMessage.style.display = "none";
-
-          const response = await fetch("/users/upload-avatar", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-            body: formData,
-          });
-
-          const data = await response.json();
-
-          avatarLoading.classList.remove("active");
-
-          if (data.success) {
-            showMessage(
-              avatarMessage,
-              `✅ Upload thành công! Avatar URL: ${data.data.avatarURL}`,
-              "success"
-            );
-          } else {
-            showMessage(
-              avatarMessage,
-              `❌ Lỗi: ${data.message || "Upload thất bại"}`,
-              "error"
-            );
-          }
-        } catch (error) {
-          avatarLoading.classList.remove("active");
-          showMessage(avatarMessage, `❌ Lỗi: ${error.message}`, "error");
-        }
+        if(!file){ showMessage(avatarMessage,'Vui lòng chọn file','error'); return; }
+        const fd = new FormData(); fd.append('avatar', file);
+        try{
+          avatarLoading.style.display='block'; avatarMessage.style.display='none';
+          const res = await fetch('/users/upload-avatar',{ method:'POST', headers: token? { Authorization:`Bearer ${token}` } : {}, body:fd });
+          const data = await res.json();
+          avatarLoading.style.display='none';
+          if(data && data.success){ showMessage(avatarMessage,'Upload thành công','success'); }
+          else{ showMessage(avatarMessage,`Lỗi: ${data && data.message? data.message : 'Upload thất bại'}`,'error'); }
+        }catch(err){ avatarLoading.style.display='none'; showMessage(avatarMessage,`Lỗi: ${err.message}`,'error'); }
       });
 
-      // Multiple Files Upload
-      const multipleForm = document.getElementById("multipleForm");
-      const multipleFiles = document.getElementById("multipleFiles");
-      const multipleFileNames = document.getElementById("multipleFileNames");
-      const multiplePreview = document.getElementById("multiplePreview");
-      const multipleMessage = document.getElementById("multipleMessage");
-      const multipleLoading = document.getElementById("multipleLoading");
-
+      // Multiple
+      const multipleForm = document.getElementById('multipleForm');
+      const multipleFiles = document.getElementById('multipleFiles');
+      const multipleFileNames = document.getElementById('multipleFileNames');
+      const multiplePreview = document.getElementById('multiplePreview');
+      const multipleMessage = document.getElementById('multipleMessage');
+      const multipleLoading = document.getElementById('multipleLoading');
       let selectedFiles = [];
 
-      // Preview multiple files when selected
-      multipleFiles.addEventListener("change", function (e) {
+      multipleFiles.addEventListener('change', (e)=>{
         selectedFiles = Array.from(e.target.files);
-        displayMultiplePreview();
-      });
-
-      function displayMultiplePreview() {
         multipleFileNames.textContent = `Đã chọn: ${selectedFiles.length} file(s)`;
-        multiplePreview.innerHTML = "";
-
-        selectedFiles.forEach((file, index) => {
-          const reader = new FileReader();
-          reader.onload = function (e) {
-            const previewItem = document.createElement("div");
-            previewItem.className = "preview-item";
-            previewItem.innerHTML = `
-                        <img src="${e.target.result}" alt="Preview ${
-              index + 1
-            }">
-                        <button type="button" class="remove-btn" onclick="removeFile(${index})">×</button>
-                    `;
-            multiplePreview.appendChild(previewItem);
+        multiplePreview.innerHTML = '';
+        selectedFiles.forEach((f, i)=>{
+          const r = new FileReader();
+          r.onload = (ev)=>{
+            const img = document.createElement('img'); img.src = ev.target.result;
+            img.title = f.name;
+            multiplePreview.appendChild(img);
           };
-          reader.readAsDataURL(file);
+          r.readAsDataURL(f);
         });
-      }
-
-      function removeFile(index) {
-        selectedFiles.splice(index, 1);
-        displayMultiplePreview();
-
-        // Update file input
-        const dt = new DataTransfer();
-        selectedFiles.forEach((file) => dt.items.add(file));
-        multipleFiles.files = dt.files;
-      }
-
-      // Submit multiple files
-      multipleForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-
-        const token = document.getElementById("tokenMultiple").value;
-
-        if (selectedFiles.length === 0) {
-          showMessage(
-            multipleMessage,
-            "Vui lòng chọn ít nhất 1 file!",
-            "error"
-          );
-          return;
-        }
-
-        const formData = new FormData();
-        selectedFiles.forEach((file) => {
-          formData.append("files", file);
-        });
-
-        try {
-          multipleLoading.classList.add("active");
-          multipleMessage.style.display = "none";
-
-          const response = await fetch("/files/upload-multiple", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-            body: formData,
-          });
-
-          const data = await response.json();
-
-          multipleLoading.classList.remove("active");
-
-          if (data.success) {
-            showMessage(
-              multipleMessage,
-              `✅ Upload thành công ${data.data.length} file(s)!`,
-              "success"
-            );
-
-            // Clear preview
-            selectedFiles = [];
-            multiplePreview.innerHTML = "";
-            multipleFileNames.textContent = "";
-            multipleForm.reset();
-          } else {
-            showMessage(
-              multipleMessage,
-              `❌ Lỗi: ${data.message || "Upload thất bại"}`,
-              "error"
-            );
-          }
-        } catch (error) {
-          multipleLoading.classList.remove("active");
-          showMessage(multipleMessage, `❌ Lỗi: ${error.message}`, "error");
-        }
       });
 
-      // Helper function
-      function showMessage(element, text, type) {
-        element.textContent = text;
-        element.className = `message ${type}`;
-        element.style.display = "block";
-      }
+      multipleForm.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const token = document.getElementById('tokenMultiple').value.trim();
+        if(selectedFiles.length===0){ showMessage(multipleMessage,'Chọn ít nhất 1 file','error'); return; }
+        const fd = new FormData(); selectedFiles.forEach(f=>fd.append('files',f));
+        try{
+          multipleLoading.style.display='block'; multipleMessage.style.display='none';
+          const res = await fetch('/files/upload-multiple',{ method:'POST', headers: token? { Authorization:`Bearer ${token}` } : {}, body:fd });
+          const data = await res.json(); multipleLoading.style.display='none';
+          if(data && data.success){ showMessage(multipleMessage,`Upload ${data.data? data.data.length : selectedFiles.length} file thành công`,'success'); selectedFiles=[]; multiplePreview.innerHTML=''; multipleFileNames.textContent=''; multipleForm.reset(); }
+          else{ showMessage(multipleMessage,`Lỗi: ${data && data.message? data.message : 'Upload thất bại'}`,'error'); }
+        }catch(err){ multipleLoading.style.display='none'; showMessage(multipleMessage,`Lỗi: ${err.message}`,'error'); }
+      });
+
+      function showMessage(el, text, type){ el.textContent = text; el.className = 'message '+(type||''); el.style.display = 'block'; }
     </script>
   </body>
 </html>
